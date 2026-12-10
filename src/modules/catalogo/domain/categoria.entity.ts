@@ -1,0 +1,65 @@
+import type {ICategoria, CriarCategoriaProps } from "./categoria.types";
+
+class Categoria implements ICategoria {
+
+   ///////////////////////
+   //Atributos de Classe//
+   /////////////////////// 
+
+  private _id: string;
+  private _nome: string;
+
+  ///////////////
+  //Gets e Sets//
+  //////////////
+  
+  public get id(): string {
+    return this._id;
+  }
+
+  private set id(value: string) {
+    this._id = value;
+  }
+
+  public get nome(): string {
+    return this._nome;
+  }
+
+  private set nome(value: string) {
+
+    if (value === null || value === undefined) {
+       throw new Error('Nome da categoria é nulo ou indefinido'); 
+    }
+
+    if (value.trim().length < 3) {
+        throw new Error('Nome da categoria não possui um tamanho mínimo válido');
+    }
+
+    if (value.trim().length > 50) {
+        throw new Error('Nome da categoria não possui um tamanho máximo válido');
+    }
+
+    this._nome = value;
+  }
+
+  ////////////////
+  //Construtor///
+  //////////////
+
+  private constructor(props: ICategoria) {
+    this.id = props.id;
+    this.nome = props.nome;
+  }
+
+  //////////////////////////
+  //Static Factory Methods//
+  /////////////////////////
+
+    public static criar(props: CriarCategoriaProps): Categoria {
+      let id = "12345"; //refatorar para gerar id com UUID
+      let { nome } = props;
+      return new Categoria({ id, nome });
+    }
+}
+
+export { Categoria };

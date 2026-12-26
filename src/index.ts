@@ -3,7 +3,7 @@ import { DomainException } from "./shared/domain/domain.exception";
 
 try {
     let categoria: Categoria;
-    categoria = Categoria.criar({ nome: "te" });
+    categoria = Categoria.criar({ nome: "teste" });
     console.log(categoria);
 } 
 catch (error:any) {

@@ -1,5 +1,6 @@
 import type {ICategoria, CriarCategoriaProps } from "./categoria.types";
 import { NomeCategoriaNuloOuIndefinido, NomeCategoriaTamanhoMinimoInvalido, NomeCategoriaTamanhoMaximoInvalido } from "./categoria.exception";
+import { randomUUID } from "crypto";
 
 class Categoria implements ICategoria {
 
@@ -57,7 +58,7 @@ class Categoria implements ICategoria {
   /////////////////////////
 
     public static criar(props: CriarCategoriaProps): Categoria {
-      let id = "12345"; //refatorar para gerar id com UUID
+      let id = randomUUID();
       let { nome } = props;
       return new Categoria({ id, nome });
     }
